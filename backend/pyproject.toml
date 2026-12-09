@@ -1,0 +1,10 @@
+[project]
+name = "codeguard-backend"
+version = "1.0.0"
+description = "CodeGuard AI — code change review and impact analysis API"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:alembic.*"]

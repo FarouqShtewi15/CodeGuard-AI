@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+.devdata
+.pgdata_test
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+frontend/dist
+backend/.coverage
+*.md
+!README.md

@@ -1,0 +1,45 @@
+# One command to run everything:  docker compose up --build   →  http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codeguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codeguard}
+      POSTGRES_DB: codeguard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codeguard -d codeguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://codeguard:${POSTGRES_PASSWORD:-codeguard}@db:5432/codeguard
+      # Leave the keys empty to use the built-in offline explainer, or add one later in the app's Settings page.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.2-sol}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      AI_SETTINGS_EDITABLE: ${AI_SETTINGS_EDITABLE:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-auto}
+      AI_SEND_CODE: ${AI_SEND_CODE:-true}
+      # The container cannot see folders on your computer, so local-folder Git import is off here;
+      # repository / pull-request URLs still work.
+      GIT_IMPORT_ENABLED: "false"
+      GIT_REMOTE_ENABLED: ${GIT_REMOTE_ENABLED:-true}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

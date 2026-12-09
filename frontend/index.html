@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="CodeGuard AI — review code changes, see what they affect, and catch risks before you merge." />
+    <meta name="theme-color" content="#17191e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CodeGuard AI</title>
+    <script>
+      // Apply theme + language before first paint to avoid a flash.
+      (function () {
+        try {
+          var theme = localStorage.getItem("cg.theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          var lang = localStorage.getItem("cg.lang") === "ar" ? "ar" : "en";
+          var el = document.documentElement;
+          el.setAttribute("data-theme", theme);
+          el.setAttribute("lang", lang);
+          el.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

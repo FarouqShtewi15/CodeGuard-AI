@@ -1,0 +1,133 @@
+import type { Plural, Widen } from "../types";
+import type { common as en } from "../en/common";
+
+const p = (o: Partial<Plural> & { other: string }): Plural => o;
+
+export const common: Widen<typeof en> = {
+  "app.name": "CodeGuard AI",
+  "app.tagline": "راجع التعديلات البرمجية واعرف ما الذي تؤثر عليه.",
+
+  "nav.dashboard": "لوحة التحكم",
+  "nav.new": "مراجعة جديدة",
+  "nav.reviews": "المراجعات",
+  "nav.rules": "القواعد",
+  "nav.settings": "الإعدادات",
+  "nav.menu": "القائمة",
+  "nav.skip": "انتقل إلى المحتوى",
+
+  "theme.toggle": "تبديل المظهر",
+  "theme.dark": "داكن",
+  "theme.light": "فاتح",
+  "lang.toggle": "English",
+  "lang.toggle.label": "التبديل إلى الإنجليزية",
+
+  "ai.claude": "Claude · {model}",
+  "ai.offline": "شرح محلي",
+  "ai.claude.hint": "تُكتب الشروحات بواسطة Claude.",
+  "ai.openai": "OpenAI · {model}",
+  "ai.openai.hint": "تُكتب الشروحات بواسطة OpenAI ‏(ChatGPT).",
+  "ai.gemini": "Gemini · {model}",
+  "ai.gemini.hint": "تُكتب الشروحات بواسطة Google Gemini.",
+  "ai.offline.hint": "لم يُضبط مفتاح API — تُولَّد الشروحات محليًا من نتائج التحليل.",
+
+  "action.cancel": "إلغاء",
+  "action.confirm": "تأكيد",
+  "action.save": "حفظ",
+  "action.delete": "حذف",
+  "action.close": "إغلاق",
+  "action.retry": "حاول مرة أخرى",
+  "action.copy": "نسخ",
+  "action.copied": "تم النسخ",
+  "action.back": "رجوع",
+  "action.clear": "مسح",
+  "action.search": "بحث",
+  "action.export": "تصدير",
+  "action.open": "فتح",
+  "action.show_more": "عرض المزيد",
+  "action.show_less": "عرض أقل",
+  "action.show_all": "عرض الكل",
+  "action.edit": "تعديل",
+  "action.regenerate": "إعادة التوليد",
+  "action.reset": "إعادة ضبط التصفية",
+
+  "sev.critical": "حرجة",
+  "sev.high": "عالية",
+  "sev.medium": "متوسطة",
+  "sev.low": "منخفضة",
+  "sev.info": "معلومة",
+
+  "risk.low": "خطورة منخفضة",
+  "risk.medium": "خطورة متوسطة",
+  "risk.high": "خطورة عالية",
+  "risk.critical": "خطورة حرجة",
+  "risk.label": "الخطورة",
+  "risk.score": "درجة الخطورة",
+
+  "rec.approve": "يبدو آمنًا للدمج",
+  "rec.review": "يستحق المراجعة",
+  "rec.careful_review": "راجعه بعناية",
+  "rec.block": "لا تدمجه بعد",
+
+  "decision.none": "قيد الانتظار",
+  "decision.approved": "تمت الموافقة",
+  "decision.changes_requested": "مطلوب تعديلات",
+
+  "life.introduced": "جديدة",
+  "life.existing": "قائمة",
+  "life.resolved": "عولجت",
+  "life.introduced.hint": "أُدخلت بسبب هذا التعديل",
+  "life.existing.hint": "كانت موجودة قبل التعديل",
+  "life.resolved.hint": "كانت موجودة قبل التعديل وزالت بعده",
+
+  "cat.security": "الأمان",
+  "cat.bug": "احتمال خلل",
+  "cat.quality": "الجودة",
+  "cat.change": "أثر التغيير",
+
+  "conf.high": "ثقة عالية",
+  "conf.medium": "ثقة متوسطة",
+  "conf.low": "ثقة منخفضة",
+
+  "change.added": "مضاف",
+  "change.deleted": "محذوف",
+  "change.modified": "معدَّل",
+  "change.unchanged": "دون تغيير",
+
+  "kind.function": "دالة",
+  "kind.method": "طريقة",
+  "kind.class": "فئة",
+  "kind.variable": "ثابت",
+  "kind.module": "شيفرة الوحدة",
+
+  "sym.added": "مضاف",
+  "sym.removed": "محذوف",
+  "sym.modified": "معدَّل",
+  "sym.renamed": "أُعيدت تسميته",
+  "sym.unchanged": "دون تغيير",
+
+  "cap.network": "الوصول إلى الشبكة",
+  "cap.process": "تشغيل عمليات",
+  "cap.filesystem": "الوصول إلى الملفات",
+  "cap.database": "الوصول إلى قاعدة البيانات",
+  "cap.dynamic_code": "شيفرة ديناميكية",
+  "cap.deserialization": "إلغاء التسلسل",
+  "cap.crypto": "التشفير",
+  "cap.environment": "متغيرات البيئة",
+
+  "unit.files": p({ one: "ملف واحد", two: "ملفان", few: "{count} ملفات", many: "{count} ملفًا", other: "{count} ملف" }),
+  "unit.lines": p({ one: "سطر واحد", two: "سطران", few: "{count} أسطر", many: "{count} سطرًا", other: "{count} سطر" }),
+  "unit.issues": p({ one: "مشكلة واحدة", two: "مشكلتان", few: "{count} مشكلات", many: "{count} مشكلة", other: "{count} مشكلة" }),
+  "unit.reviews": p({ one: "مراجعة واحدة", two: "مراجعتان", few: "{count} مراجعات", many: "{count} مراجعة", other: "{count} مراجعة" }),
+  "unit.symbols": p({ one: "عنصر واحد", two: "عنصران", few: "{count} عناصر", many: "{count} عنصرًا", other: "{count} عنصر" }),
+  "unit.parts": p({ one: "جزء واحد", two: "جزآن", few: "{count} أجزاء", many: "{count} جزءًا", other: "{count} جزء" }),
+
+  "error.title": "حدث خطأ ما",
+  "error.generic": "فشل الطلب. حاول مرة أخرى.",
+  "error.network": "تعذّر الوصول إلى خادم CodeGuard. تأكد من تشغيل الخلفية.",
+  "error.notfound": "لم نعثر على ما تبحث عنه.",
+  "error.boundary": "واجهت هذه الصفحة خطأً غير متوقع.",
+
+  "loading": "جارٍ التحميل…",
+  "time.never": "—",
+  "dash": "—",
+};
